@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ปฏิทินกิจกรรม | วิทยาลัยเทคนิคนางรอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page="calendar">
+  <header class="topbar">
+    <div>
+      <p class="brand">วิทยาลัยเทคนิคนางรอง</p>
+      <h1>ปฏิทินกิจกรรม</h1>
+    </div>
+    <div class="user-box">
+      <span id="user-name" class="user-name"></span>
+      <span id="admin-badge" class="badge badge-admin" hidden>ผู้ดูแลระบบ</span>
+      <button id="btn-logout" class="btn btn-ghost">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <main class="cal-layout">
+    <section class="cal-card" aria-label="ปฏิทิน">
+      <div class="cal-nav">
+        <button id="prev" class="btn btn-ghost" aria-label="เดือนก่อนหน้า">ก่อนหน้า</button>
+        <h2 id="month-title"></h2>
+        <button id="next" class="btn btn-ghost" aria-label="เดือนถัดไป">ถัดไป</button>
+      </div>
+      <div class="cal-grid cal-head" aria-hidden="true">
+        <span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span>
+      </div>
+      <div id="grid" class="cal-grid cal-days"></div>
+      <button id="today" class="btn btn-link">กลับไปเดือนปัจจุบัน</button>
+    </section>
+
+    <section class="list-card" aria-label="รายการกิจกรรม">
+      <div class="list-head">
+        <h2 id="list-title">กิจกรรมในเดือนนี้</h2>
+        <button id="btn-add" class="btn btn-primary" hidden>เพิ่มกิจกรรม</button>
+      </div>
+      <p id="message" class="message" role="alert" hidden></p>
+      <ul id="list" class="activity-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form-activity" class="form" method="dialog" novalidate>
+      <h2 id="dialog-title">เพิ่มกิจกรรม</h2>
+      <input type="hidden" name="id" />
+      <label>ชื่อกิจกรรม
+        <input type="text" name="activity_name" required />
+      </label>
+      <label>วันที่จัดกิจกรรม
+        <input type="date" name="activity_date" required />
+      </label>
+      <label>สถานที่
+        <input type="text" name="location" />
+      </label>
+      <label>รายละเอียด
+        <textarea name="description" rows="4"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel" class="btn btn-ghost">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกกิจกรรม</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เข้าสู่ระบบ | ปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page="auth" class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-aside">
+      <p class="brand">วิทยาลัยเทคนิคนางรอง</p>
+      <h1>ปฏิทินกิจกรรม</h1>
+      <p class="aside-text">
+        ดูวันจัดงาน สถานที่ และรายละเอียดกิจกรรมของวิทยาลัยได้ในที่เดียว
+        สำหรับนักเรียน นักศึกษา และบุคลากร สมัครสมาชิกครั้งเดียว แล้วเข้าดูได้ทันที
+      </p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login">เข้าสู่ระบบ</button>
+        <button class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="form-register">สมัครสมาชิก</button>
+      </div>
+
+      <p id="message" class="message" role="alert" hidden></p>
+
+      <form id="form-login" class="form" novalidate>
+        <label>อีเมล
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>รหัสผ่าน
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+      </form>
+
+      <form id="form-register" class="form" hidden novalidate>
+        <label>รหัสนักศึกษา / รหัสบุคลากร
+          <input type="text" name="student_id" required />
+        </label>
+        <label>ชื่อ-นามสกุล
+          <input type="text" name="full_name" autocomplete="name" required />
+        </label>
+        <label>แผนกวิชา
+          <input type="text" name="department" placeholder="เช่น เทคโนโลยีสารสนเทศ" required />
+        </label>
+        <label>อีเมล
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)
+          <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button type="submit" class="btn btn-primary">สมัครสมาชิก</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
